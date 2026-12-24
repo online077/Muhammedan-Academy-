@@ -98,6 +98,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 @media(max-width:560px){.perf-btn{font-size:11px;padding:3px 7px}}
 .perf-view{position:fixed;inset:0;z-index:900;background:var(--bg);overflow-y:auto;display:none;padding:52px 0 60px}
 .perf-view.open{display:block}
+.perf-notice{background:linear-gradient(90deg,#047857,#c6a15b);color:#fff;text-align:center;font-weight:700;font-size:clamp(15px,2.6vw,18px);line-height:1.5;padding:12px 16px;border-radius:14px;margin:0 0 16px;box-shadow:0 6px 20px rgba(11,35,64,.18);border:1px solid rgba(255,255,255,.65)}
 .perf-hero{background:linear-gradient(160deg,var(--navy),var(--emerald2));color:#fff;border-radius:20px;padding:30px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,35,64,.25)}
 .perf-hero h2{font-size:clamp(26px,5vw,38px);color:var(--gold2);line-height:1.3}
 .perf-hero p{color:#dbe7f3;margin-top:6px}
@@ -340,6 +341,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 <!-- Student Performance -->
 <div class="perf-view" id="student-performance" aria-hidden="true">
   <div class="wrap">
+    <div class="perf-notice" role="note">🕙 <span id="perfNotice"></span></div>
     <div class="perf-hero">
       <h2 id="perfTitle"></h2>
       <p id="perfSub"></p>
@@ -393,9 +395,9 @@ setLang(['bn','en','ar'].indexOf(saved)>=0?saved:'en');
 (function(){
 var PERF_DATA={"date":"2026-12-22","books":["الطريق الى العربيه","الطريق الى الصراف","التمرين الكتابي على الطريق الى العربي"],"students":[["STU-001","মো: হাবিবুর রহমান ইশতিয়াক",226,null,null],["STU-007","মাহমুদুল হক্ব সাজিদ",206,null,null],["STU-005","মো: সিয়াম হুসাইন",152,null,null],["STU-027","মো: মারুফ",129,null,null],["STU-014","মো: তানভীর",128,null,null],["STU-002","মো: নোমান আহমাদ",127,null,null],["STU-010","মো: আবু তালহা",120,null,null],["STU-017","মো: মুত্তাকীউর রহমান",120,null,null],["STU-028","খালিদ হাসান",120,null,null],["STU-009","মো: সাইদ আহমাদ",116,null,null],["STU-008","মো: মাহিম",104,null,null],["STU-012","নাসিদ সাত্তার",104,null,null],["STU-018","মো: উবাদা",104,null,null],["STU-006","মো: নাইমুর রহমান ইমতিয়াজ",104,null,null],["STU-015","মো: সাজিদুর রহমান",92,null,null],["STU-011","ইকরামুল হাসান উসমানী",90,null,null],["STU-016","মো: আরশাদ",null,70,null],["STU-021","সাআদ ইফাদ",null,70,null],["STU-013","আবু সাইদ",8,null,null],["STU-024","মো: এমদাদুল্লাহ",null,null,null]]};
 var L={
- bn:{btn:'🏆 ছাত্রদের পারফরম্যান্স',title:'ছাত্রদের দৈনন্দিন পারফরম্যান্স',sub:'তিনটি আরবি কিতাব থেকে প্রতিদিনের পড়া পৃষ্ঠা ও সেরা ১০ র‍্যাংকিং',date:'সর্বশেষ তথ্য: ২২ ডিসেম্বর ২০২৬',close:'✕ বন্ধ করুন',students:'মোট ছাত্র',entered:'তথ্য দেওয়া হয়েছে',pages:'মোট পৃষ্ঠা',top:'সেরা ছাত্র',top10:'🏆 সেরা ১০',all:'সব ছাত্রের তালিকা',search:'ছাত্রের নাম খুঁজুন…',rank:'র‍্যাংক',name:'ছাত্রের নাম',book:'কিতাব',total:'মোট পৃষ্ঠা',pageUnit:'পৃষ্ঠা',none:'কোনো ছাত্র পাওয়া যায়নি',note:'প্রতিদিনের পড়ার হিসাব থেকে এই তালিকা হালনাগাদ করা হয়।'},
- en:{btn:'🏆 Student Performance',title:'Student Daily Performance',sub:'Daily pages read from the three Arabic books, with the Top 10 ranking',date:'Latest data: 22 December 2026',close:'✕ Close',students:'Total Students',entered:'Entries Recorded',pages:'Total Pages',top:'Top Student',top10:'🏆 Top 10',all:'All Students',search:'Search student name…',rank:'Rank',name:'Student',book:'Book',total:'Total Pages',pageUnit:'pages',none:'No student found',note:'This list is updated from the daily reading records.'},
- ar:{btn:'🏆 أداء الطلاب',title:'الأداء اليومي للطلاب',sub:'الصفحات اليومية من الكتب العربية الثلاثة مع ترتيب أفضل عشرة',date:'آخر تحديث: ٢٢ ديسمبر ٢٠٢٦',close:'✕ إغلاق',students:'مجموع الطلاب',entered:'تم تسجيلها',pages:'مجموع الصفحات',top:'أفضل طالب',top10:'🏆 أفضل عشرة',all:'قائمة جميع الطلاب',search:'ابحث عن اسم الطالب…',rank:'الترتيب',name:'الطالب',book:'الكتاب',total:'مجموع الصفحات',pageUnit:'صفحة',none:'لم يتم العثور على طالب',note:'تُحدَّث هذه القائمة من سجلات القراءة اليومية.'}
+ bn:{btn:'🏆 ছাত্রদের পারফরম্যান্স',title:'ছাত্রদের দৈনন্দিন পারফরম্যান্স',sub:'তিনটি আরবি কিতাব থেকে প্রতিদিনের পড়া পৃষ্ঠা ও সেরা ১০ র‍্যাংকিং',date:'সর্বশেষ তথ্য: ২২ ডিসেম্বর ২০২৬',notice:'রাত ১০টায় আজকের পারফরম্যান্স আপডেট হবে',close:'✕ বন্ধ করুন',students:'মোট ছাত্র',entered:'তথ্য দেওয়া হয়েছে',pages:'মোট পৃষ্ঠা',top:'সেরা ছাত্র',top10:'🏆 সেরা ১০',all:'সব ছাত্রের তালিকা',search:'ছাত্রের নাম খুঁজুন…',rank:'র‍্যাংক',name:'ছাত্রের নাম',book:'কিতাব',total:'মোট পৃষ্ঠা',pageUnit:'পৃষ্ঠা',none:'কোনো ছাত্র পাওয়া যায়নি',note:'প্রতিদিনের পড়ার হিসাব থেকে এই তালিকা হালনাগাদ করা হয়।'},
+ en:{btn:'🏆 Student Performance',title:'Student Daily Performance',sub:'Daily pages read from the three Arabic books, with the Top 10 ranking',date:'Latest data: 22 December 2026',notice:'Today\'s performance will be updated at 10 PM',close:'✕ Close',students:'Total Students',entered:'Entries Recorded',pages:'Total Pages',top:'Top Student',top10:'🏆 Top 10',all:'All Students',search:'Search student name…',rank:'Rank',name:'Student',book:'Book',total:'Total Pages',pageUnit:'pages',none:'No student found',note:'This list is updated from the daily reading records.'},
+ ar:{btn:'🏆 أداء الطلاب',title:'الأداء اليومي للطلاب',sub:'الصفحات اليومية من الكتب العربية الثلاثة مع ترتيب أفضل عشرة',date:'آخر تحديث: ٢٢ ديسمبر ٢٠٢٦',notice:'سيتم تحديث أداء اليوم في الساعة العاشرة مساءً',close:'✕ إغلاق',students:'مجموع الطلاب',entered:'تم تسجيلها',pages:'مجموع الصفحات',top:'أفضل طالب',top10:'🏆 أفضل عشرة',all:'قائمة جميع الطلاب',search:'ابحث عن اسم الطالب…',rank:'الترتيب',name:'الطالب',book:'الكتاب',total:'مجموع الصفحات',pageUnit:'صفحة',none:'لم يتم العثور على طالب',note:'تُحدَّث هذه القائمة من سجلات القراءة اليومية.'}
 };
 var view=document.getElementById('student-performance'),btn=document.getElementById('perfBtn');
 function lang(){var l=document.documentElement.lang;return L[l]?l:'en'}
@@ -405,6 +407,7 @@ function rows(){var prev=null,rank=0;return PERF_DATA.students.map(function(st,i
 function render(){
  var t=L[lang()],R=rows();
  btn.textContent=t.btn;
+ document.getElementById('perfNotice').textContent=t.notice;
  document.getElementById('perfTitle').textContent=t.title;
  document.getElementById('perfSub').textContent=t.sub+' · '+t.date;
  document.getElementById('perfClose').textContent=t.close;
