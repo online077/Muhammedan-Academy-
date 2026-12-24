@@ -430,8 +430,8 @@ a[href^="tel:"]{unicode-bidi:isolate}
         <input id="rollInput" type="text" >
         <button type="button" id="rollBtn">ফলাফল দেখুন</button>
       </div>
-      <div id="resultList"></div>
       <div id="resultOut"></div>
+      <div id="resultList"></div>
     </div>
   </div>
 </section>
@@ -618,7 +618,7 @@ var MSG={bn:{soon:'ফলাফল শীঘ্রই প্রকাশ কর�
 en:{soon:'Results will be published soon',notfound:'No result found for this name',name:'Name',total:'Total Marks',average:'Average',gpa:'GPA',merit:'Merit Position',all:"All Students' Results (Merit Order)",academy:"Mohammedan Academy",sub:"English Version Madrasa · Madani Nisab",card:"Half-Yearly Examination Result Card",subject:"Subject",marks:"Marks Obtained",print:"🖨️ Print / Download Card",addr:"1513, Italy Tower, Paterbag Road, Jatrabari, Dhaka-1237"},
 ar:{soon:'ستُنشر النتائج قريبًا',notfound:'لم يتم العثور على نتيجة لهذا الاسم',name:'الاسم',total:'المجموع',average:'المعدل',gpa:'المعدل التراكمي',merit:'الترتيب',all:'نتائج جميع الطلاب (حسب الترتيب)',academy:'الأكاديمية المحمدية',sub:'مدرسة بالنسخة الإنجليزية · المنهج المدني',card:'بطاقة نتيجة امتحان نصف السنة',subject:'المادة',marks:'الدرجة',print:'🖨️ طباعة / تنزيل البطاقة',addr:'1513، برج إيطاليا، طريق باترباغ، جاتراباري، دكا-1237'}};
 function gpaCell(r){return r.gpa==='Fail'?'<b style="color:#b91c1c">Fail</b>':'<b>'+r.gpa+'</b>'}
-function showResult(){var l=document.documentElement.lang,t=MSG[l]||MSG.en,out=document.getElementById('resultOut');
+function showResult(scroll){var l=document.documentElement.lang,t=MSG[l]||MSG.en,out=document.getElementById('resultOut');
 var q=document.getElementById('rollInput').value.trim().toLowerCase();
 if(!q){out.innerHTML='';return}
 var r=EXAM_RESULTS.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0})[0];
@@ -648,7 +648,7 @@ var card='<div id="reportCard" style="max-width:580px;margin:22px auto;backgroun
 +'</div>'
 +'<div style="text-align:center;color:#8a97a5;font-size:12.5px;padding:0 18px 18px">'+t.addr+'</div></div>'
 +'<div style="text-align:center;margin:4px 0 8px"><button onclick="printCard()" style="background:linear-gradient(135deg,#047857,#c6a15b);color:#fff;border:none;padding:13px 30px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(4,120,87,.35)">'+t.print+'</button></div>';
-out.innerHTML=card;}
+out.innerHTML=card;if(scroll){out.scrollIntoView({behavior:'smooth',block:'start'})}}
 function printCard(){var c=document.getElementById('reportCard');if(!c)return;
 var w=window.open('','_blank');var dir=document.documentElement.dir||'ltr';
 w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy — Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}</scr'+'ipt></body></html>');
@@ -660,9 +660,9 @@ EXAM_RESULTS.map(function(r){return '<tr><td '+td+'>'+(r.merit===null?'—':r.me
 '</tbody></table></div>';}
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setTimeout(function(){renderList();showResult()},0)})});
 renderList();
-document.getElementById('rollBtn').addEventListener('click',showResult);
+document.getElementById('rollBtn').addEventListener('click',function(){showResult(true)});
 document.getElementById('rollInput').addEventListener('input',showResult);
-document.getElementById('rollInput').addEventListener('keydown',function(e){if(e.key==='Enter')showResult()});
+document.getElementById('rollInput').addEventListener('keydown',function(e){if(e.key==='Enter')showResult(true)});
 })();
 </script>
 </body>
