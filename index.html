@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="lPQ_GvDtF68StwM1WHHDk_W9FmtNcI_47_nDToF35Jc" />
@@ -320,8 +320,8 @@ function setLang(lang){
   try{localStorage.setItem('ma-lang',lang)}catch(e){}
 }
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
-var saved='bn';try{saved=localStorage.getItem('ma-lang')||'bn'}catch(e){}
-setLang(['bn','en','ar'].indexOf(saved)>=0?saved:'bn');
+var saved='ar';try{saved=localStorage.getItem('ma-lang')||'ar'}catch(e){}
+setLang(['bn','en','ar'].indexOf(saved)>=0?saved:'ar');
 </script>
 </body>
 </html>
