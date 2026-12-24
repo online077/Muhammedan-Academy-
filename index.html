@@ -112,7 +112,12 @@ a[href^="tel:"]{unicode-bidi:isolate}
 @media(min-width:760px){.perf-books{grid-template-columns:repeat(3,1fr)}}
 .perf-book{background:#fff;border-radius:12px;padding:14px;text-align:center;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;color:var(--emerald2);box-shadow:0 4px 16px rgba(11,35,64,.07);border:1px solid #e7dfc9}
 .perf-h3{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,30px);margin:26px 0 16px}
+.perf-top-wrap{background:linear-gradient(160deg,#fff8e6,#fdf3d7 55%,#eaf5ef);border:2px solid var(--gold);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(198,161,91,.25)}
 .perf-top{display:grid;gap:12px}
+.perf-top .perf-row{border:1px solid #f0e2b6}
+.perf-top .perf-row.first{background:linear-gradient(90deg,#fff3c4,#fffdf4);border-color:var(--gold);box-shadow:0 8px 24px rgba(198,161,91,.35)}
+.perf-top .perf-row.first .perf-name b{font-size:19px}
+.perf-rest-note{text-align:center;color:var(--muted);margin:-8px 0 14px;font-size:14px}
 @media(min-width:760px){.perf-top{grid-template-columns:1fr 1fr}}
 .perf-row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(11,35,64,.07)}
 .perf-rank{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:#eef2f6;color:var(--navy)}
@@ -349,9 +354,12 @@ a[href^="tel:"]{unicode-bidi:isolate}
     </div>
     <div class="perf-stats" id="perfStats"></div>
     <div class="perf-books" id="perfBooks"></div>
-    <h3 class="perf-h3" id="perfTopTitle"></h3>
-    <div class="perf-top" id="perfTop"></div>
+    <div class="perf-top-wrap">
+      <h3 class="perf-h3" id="perfTopTitle" style="margin-top:4px"></h3>
+      <div class="perf-top" id="perfTop"></div>
+    </div>
     <h3 class="perf-h3" id="perfAllTitle"></h3>
+    <p class="perf-rest-note" id="perfRestNote"></p>
     <input class="perf-search" id="perfSearch" type="search">
     <div class="perf-table-wrap"><table class="perf-table">
       <thead><tr id="perfHead"></tr></thead>
@@ -395,15 +403,15 @@ setLang(['bn','en','ar'].indexOf(saved)>=0?saved:'en');
 (function(){
 var PERF_DATA={"date":"2026-12-22","books":["الطريق الى العربيه","الطريق الى الصراف","التمرين الكتابي على الطريق الى العربي"],"students":[["STU-001","মো: হাবিবুর রহমান ইশতিয়াক",226,null,null],["STU-007","মাহমুদুল হক্ব সাজিদ",206,null,null],["STU-005","মো: সিয়াম হুসাইন",152,null,null],["STU-027","মো: মারুফ",129,null,null],["STU-014","মো: তানভীর",128,null,null],["STU-002","মো: নোমান আহমাদ",127,null,null],["STU-010","মো: আবু তালহা",120,null,null],["STU-017","মো: মুত্তাকীউর রহমান",120,null,null],["STU-028","খালিদ হাসান",120,null,null],["STU-009","মো: সাইদ আহমাদ",116,null,null],["STU-008","মো: মাহিম",104,null,null],["STU-012","নাসিদ সাত্তার",104,null,null],["STU-018","মো: উবাদা",104,null,null],["STU-006","মো: নাইমুর রহমান ইমতিয়াজ",104,null,null],["STU-015","মো: সাজিদুর রহমান",92,null,null],["STU-011","ইকরামুল হাসান উসমানী",90,null,null],["STU-016","মো: আরশাদ",null,70,null],["STU-021","সাআদ ইফাদ",null,70,null],["STU-013","আবু সাইদ",8,null,null],["STU-024","মো: এমদাদুল্লাহ",null,null,null]]};
 var L={
- bn:{btn:'🏆 ছাত্রদের পারফরম্যান্স',title:'ছাত্রদের দৈনন্দিন পারফরম্যান্স',sub:'তিনটি আরবি কিতাব থেকে প্রতিদিনের পড়া পৃষ্ঠা ও সেরা ১০ র‍্যাংকিং',date:'সর্বশেষ তথ্য: ২২ ডিসেম্বর ২০২৬',notice:'রাত ১০টায় আজকের পারফরম্যান্স আপডেট হবে',close:'✕ বন্ধ করুন',students:'মোট ছাত্র',entered:'তথ্য দেওয়া হয়েছে',pages:'মোট পৃষ্ঠা',top:'সেরা ছাত্র',top10:'🏆 সেরা ১০',all:'সব ছাত্রের তালিকা',search:'ছাত্রের নাম খুঁজুন…',rank:'র‍্যাংক',name:'ছাত্রের নাম',book:'কিতাব',total:'মোট পৃষ্ঠা',pageUnit:'পৃষ্ঠা',none:'কোনো ছাত্র পাওয়া যায়নি',note:'প্রতিদিনের পড়ার হিসাব থেকে এই তালিকা হালনাগাদ করা হয়।'},
- en:{btn:'🏆 Student Performance',title:'Student Daily Performance',sub:'Daily pages read from the three Arabic books, with the Top 10 ranking',date:'Latest data: 22 December 2026',notice:'Today\'s performance will be updated at 10 PM',close:'✕ Close',students:'Total Students',entered:'Entries Recorded',pages:'Total Pages',top:'Top Student',top10:'🏆 Top 10',all:'All Students',search:'Search student name…',rank:'Rank',name:'Student',book:'Book',total:'Total Pages',pageUnit:'pages',none:'No student found',note:'This list is updated from the daily reading records.'},
- ar:{btn:'🏆 أداء الطلاب',title:'الأداء اليومي للطلاب',sub:'الصفحات اليومية من الكتب العربية الثلاثة مع ترتيب أفضل عشرة',date:'آخر تحديث: ٢٢ ديسمبر ٢٠٢٦',notice:'سيتم تحديث أداء اليوم في الساعة العاشرة مساءً',close:'✕ إغلاق',students:'مجموع الطلاب',entered:'تم تسجيلها',pages:'مجموع الصفحات',top:'أفضل طالب',top10:'🏆 أفضل عشرة',all:'قائمة جميع الطلاب',search:'ابحث عن اسم الطالب…',rank:'الترتيب',name:'الطالب',book:'الكتاب',total:'مجموع الصفحات',pageUnit:'صفحة',none:'لم يتم العثور على طالب',note:'تُحدَّث هذه القائمة من سجلات القراءة اليومية.'}
+ bn:{btn:'🏆 ছাত্রদের পারফরম্যান্স',title:'ছাত্রদের দৈনন্দিন পারফরম্যান্স',sub:'তিনটি আরবি কিতাব থেকে প্রতিদিনের পড়া পৃষ্ঠা ও সেরা ১০ র‍্যাংকিং',date:'সর্বশেষ তথ্য: ২২ ডিসেম্বর ২০২৬',notice:'রাত ১০টায় আজকের পারফরম্যান্স আপডেট হবে',close:'✕ বন্ধ করুন',students:'মোট ছাত্র',entered:'তথ্য দেওয়া হয়েছে',pages:'মোট পৃষ্ঠা',top:'সেরা ছাত্র',top10:'🏆 সেরা ১০',all:'১১ নম্বর থেকে বাকি ছাত্ররা',restNote:'সেরা ১০-এর পরের সব ছাত্র একসাথে নিচে দেওয়া হলো',search:'ছাত্রের নাম খুঁজুন…',rank:'র‍্যাংক',name:'ছাত্রের নাম',book:'কিতাব',total:'মোট পৃষ্ঠা',pageUnit:'পৃষ্ঠা',none:'কোনো ছাত্র পাওয়া যায়নি',note:'প্রতিদিনের পড়ার হিসাব থেকে এই তালিকা হালনাগাদ করা হয়।'},
+ en:{btn:'🏆 Student Performance',title:'Student Daily Performance',sub:'Daily pages read from the three Arabic books, with the Top 10 ranking',date:'Latest data: 22 December 2026',notice:'Today\'s performance will be updated at 10 PM',close:'✕ Close',students:'Total Students',entered:'Entries Recorded',pages:'Total Pages',top:'Top Student',top10:'🏆 Top 10',all:'Remaining Students (Rank 11 Onwards)',restNote:'All students after the Top 10 are listed together below',search:'Search student name…',rank:'Rank',name:'Student',book:'Book',total:'Total Pages',pageUnit:'pages',none:'No student found',note:'This list is updated from the daily reading records.'},
+ ar:{btn:'🏆 أداء الطلاب',title:'الأداء اليومي للطلاب',sub:'الصفحات اليومية من الكتب العربية الثلاثة مع ترتيب أفضل عشرة',date:'آخر تحديث: ٢٢ ديسمبر ٢٠٢٦',notice:'سيتم تحديث أداء اليوم في الساعة العاشرة مساءً',close:'✕ إغلاق',students:'مجموع الطلاب',entered:'تم تسجيلها',pages:'مجموع الصفحات',top:'أفضل طالب',top10:'🏆 أفضل عشرة',all:'بقية الطلاب (من الترتيب ١١ فما بعد)',restNote:'جميع الطلاب بعد أفضل عشرة مدرجون معًا أدناه',search:'ابحث عن اسم الطالب…',rank:'الترتيب',name:'الطالب',book:'الكتاب',total:'مجموع الصفحات',pageUnit:'صفحة',none:'لم يتم العثور على طالب',note:'تُحدَّث هذه القائمة من سجلات القراءة اليومية.'}
 };
 var view=document.getElementById('student-performance'),btn=document.getElementById('perfBtn');
 function lang(){var l=document.documentElement.lang;return L[l]?l:'en'}
 function num(n){var loc={bn:'bn-BD',en:'en-US',ar:'ar-EG'}[lang()];try{return n.toLocaleString(loc)}catch(e){return ''+n}}
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-function rows(){var prev=null,rank=0;return PERF_DATA.students.map(function(st,i){var tot=st.slice(2).reduce(function(a,b){return a+(b||0)},0);var has=st.slice(2).some(function(x){return x!==null});if(has&&tot!==prev){rank=i+1;prev=tot}return{code:st[0],name:st[1],b:[st[2],st[3],st[4]],tot:has?tot:null,rank:has?rank:null}})}
+function rows(){var R=PERF_DATA.students.map(function(st,i){var tot=st.slice(2).reduce(function(a,b){return a+(b||0)},0);var has=st.slice(2).some(function(x){return x!==null});return{code:st[0],name:st[1],b:[st[2],st[3],st[4]],tot:has?tot:null,rank:null,idx:i}});R.sort(function(a,b){if(a.tot===null&&b.tot===null)return a.idx-b.idx;if(a.tot===null)return 1;if(b.tot===null)return -1;return (b.tot-a.tot)||(a.idx-b.idx)});var prev=null,rank=0;R.forEach(function(r,i){if(r.tot!==null){if(r.tot!==prev){rank=i+1;prev=r.tot}r.rank=rank}});return R}
 function render(){
  var t=L[lang()],R=rows();
  btn.textContent=t.btn;
@@ -421,9 +429,10 @@ function render(){
  document.getElementById('perfBooks').innerHTML=PERF_DATA.books.map(function(b,i){return '<div class="perf-book">'+num(i+1)+'. '+esc(b)+'</div>'}).join('');
  document.getElementById('perfTopTitle').textContent=t.top10;
  var medals=['👑','🥈','🥉'];
- document.getElementById('perfTop').innerHTML=R.slice(0,10).map(function(r){
-  return '<div class="perf-row"><div class="perf-rank r'+r.rank+'">'+(medals[r.rank-1]||num(r.rank))+'</div><div class="perf-name"><b>'+esc(r.name)+'</b><small>'+r.code+'</small></div><div class="perf-pages">'+num(r.tot)+' '+t.pageUnit+'</div></div>'}).join('');
+ document.getElementById('perfTop').innerHTML=R.filter(function(r){return r.rank!==null&&r.rank<=10}).map(function(r){
+  return '<div class="perf-row'+(r.rank===1?' first':'')+'"><div class="perf-rank r'+r.rank+'">'+(medals[r.rank-1]||num(r.rank))+'</div><div class="perf-name"><b>'+esc(r.name)+'</b><small>'+r.code+'</small></div><div class="perf-pages">'+num(r.tot)+' '+t.pageUnit+'</div></div>'}).join('');
  document.getElementById('perfAllTitle').textContent=t.all;
+ document.getElementById('perfRestNote').textContent=t.restNote;
  var search=document.getElementById('perfSearch');search.placeholder=t.search;
  document.getElementById('perfHead').innerHTML='<th>'+t.rank+'</th><th>'+t.name+'</th><th>'+t.book+' '+num(1)+'</th><th>'+t.book+' '+num(2)+'</th><th>'+t.book+' '+num(3)+'</th><th>'+t.total+'</th>';
  renderTable();
@@ -431,7 +440,7 @@ function render(){
 }
 function renderTable(){
  var t=L[lang()],q=(document.getElementById('perfSearch').value||'').trim();
- var R=rows().filter(function(r){return !q||r.name.indexOf(q)>=0||r.code.toLowerCase().indexOf(q.toLowerCase())>=0});
+ var R=rows().filter(function(r){return r.rank===null||r.rank>10}).filter(function(r){return !q||r.name.indexOf(q)>=0||r.code.toLowerCase().indexOf(q.toLowerCase())>=0});
  document.getElementById('perfBody').innerHTML=R.map(function(r){
   function c(v){return '<td>'+(v===null?'—':num(v))+'</td>'}
   return '<tr><td>'+(r.rank===null?'—':num(r.rank))+'</td><td><b>'+esc(r.name)+'</b><br><small style="color:var(--muted)">'+r.code+'</small></td>'+c(r.b[0])+c(r.b[1])+c(r.b[2])+'<td class="tot">'+(r.tot===null?'—':num(r.tot))+'</td></tr>'}).join('');
