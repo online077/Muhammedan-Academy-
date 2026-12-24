@@ -89,6 +89,8 @@ header{top:76px}
 [dir=rtl] .float-call{right:auto;left:16px}
 [dir=rtl] .sec-head small,[dir=rtl] .hero .tag,[dir=rtl] footer .tag{letter-spacing:0}
 @media(max-width:560px){.logo small{display:none}.lang-switch button{font-size:18px;padding:12px 4px}}
+.ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+a[href^="tel:"]{unicode-bidi:isolate}
 </style>
 </head>
 <body>
@@ -304,8 +306,8 @@ function setLang(lang){
   var dict=I18N[lang]||{};
   textNodes.forEach(function(it){
     var key=it.orig.trim();
-    if(lang==='bn'||!(key in dict)){it.node.nodeValue=it.orig}
-    else{it.node.nodeValue=it.orig.replace(key,dict[key])}
+    var val=(lang==='bn'||!(key in dict))?it.orig:it.orig.replace(key,dict[key]);
+    it.node.nodeValue=val.replace(/(0\d{4}-\d{6}|০[০-৯]{4}-[০-৯]{6})/g,'\u2066$1\u2069');
   });
   document.title=(lang!=='bn'&&dict[origTitle])?dict[origTitle]:origTitle;
   document.documentElement.lang=lang;
