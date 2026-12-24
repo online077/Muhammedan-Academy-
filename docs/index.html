@@ -91,10 +91,52 @@ header{top:34px}
 @media(max-width:560px){.logo small{display:none}.lang-switch button{font-size:11px;padding:3px 1px}}
 .ltr-num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 a[href^="tel:"]{unicode-bidi:isolate}
+
+/* Student Performance feature */
+.perf-btn{position:fixed;top:3px;right:4px;z-index:999;background:linear-gradient(90deg,#047857,#c6a15b);color:#fff;border:1px solid #fff;padding:4px 10px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;min-height:26px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.3);white-space:nowrap}
+.perf-btn:hover{filter:brightness(1.08)}
+@media(max-width:560px){.perf-btn{font-size:11px;padding:3px 7px}}
+.perf-view{position:fixed;inset:0;z-index:900;background:var(--bg);overflow-y:auto;display:none;padding:52px 0 60px}
+.perf-view.open{display:block}
+.perf-hero{background:linear-gradient(160deg,var(--navy),var(--emerald2));color:#fff;border-radius:20px;padding:30px 22px;text-align:center;box-shadow:0 10px 30px rgba(11,35,64,.25)}
+.perf-hero h2{font-size:clamp(26px,5vw,38px);color:var(--gold2);line-height:1.3}
+.perf-hero p{color:#dbe7f3;margin-top:6px}
+.perf-close{margin-top:16px;background:var(--gold);color:var(--navy);border:none;padding:9px 22px;border-radius:999px;font-weight:700;font-family:inherit;font-size:15px;cursor:pointer}
+.perf-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+@media(min-width:760px){.perf-stats{grid-template-columns:repeat(4,1fr)}}
+.perf-stat{background:#fff;border-radius:var(--radius);padding:20px 14px;text-align:center;box-shadow:0 4px 20px rgba(11,35,64,.08);border-top:4px solid var(--gold)}
+.perf-stat b{font-size:28px;color:var(--navy);display:block;line-height:1.2}
+.perf-stat span{color:var(--muted);font-size:14px}
+.perf-books{display:grid;gap:12px;margin:0 0 26px}
+@media(min-width:760px){.perf-books{grid-template-columns:repeat(3,1fr)}}
+.perf-book{background:#fff;border-radius:12px;padding:14px;text-align:center;font-family:'Noto Naskh Arabic','Amiri',serif;font-size:19px;color:var(--emerald2);box-shadow:0 4px 16px rgba(11,35,64,.07);border:1px solid #e7dfc9}
+.perf-h3{text-align:center;color:var(--navy);font-size:clamp(22px,4vw,30px);margin:26px 0 16px}
+.perf-top{display:grid;gap:12px}
+@media(min-width:760px){.perf-top{grid-template-columns:1fr 1fr}}
+.perf-row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 4px 16px rgba(11,35,64,.07)}
+.perf-rank{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:#eef2f6;color:var(--navy)}
+.perf-rank.r1{background:linear-gradient(145deg,#f6d365,#c6a15b);color:#5b4300}
+.perf-rank.r2{background:linear-gradient(145deg,#e8edf2,#b8c4d0);color:#33475c}
+.perf-rank.r3{background:linear-gradient(145deg,#e8b07d,#b87333);color:#fff}
+.perf-name{flex:1;min-width:0}
+.perf-name b{color:var(--navy);display:block;line-height:1.35}
+.perf-name small{color:var(--muted)}
+.perf-pages{font-weight:700;color:var(--emerald2);white-space:nowrap;text-align:end}
+.perf-search{width:100%;padding:13px 16px;border:2px solid #d9e2ec;border-radius:12px;font-family:inherit;font-size:16px;margin-bottom:16px;background:#fff}
+.perf-search:focus{outline:none;border-color:var(--emerald)}
+.perf-table-wrap{overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 4px 16px rgba(11,35,64,.07)}
+.perf-table{width:100%;border-collapse:collapse;min-width:560px;font-size:15px}
+.perf-table th{background:var(--navy);color:#fff;padding:11px 10px;text-align:start;font-weight:600}
+.perf-table td{padding:10px;border-bottom:1px solid #eef2f6}
+.perf-table tr:last-child td{border-bottom:none}
+.perf-table .tot{font-weight:700;color:var(--emerald2)}
+.perf-none{color:var(--muted);text-align:center;padding:22px}
+.perf-note{text-align:center;color:var(--muted);font-size:14px;margin-top:22px}
 </style>
 </head>
 <body>
 <div class="lang-bar"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="bn">🇧🇩 বাংলা</button><button type="button" data-lang="en">English</button><button type="button" data-lang="ar">العربية</button></div></div>
+<button type="button" class="perf-btn" id="perfBtn">🏆 Student Performance</button>
 
 <header>
   <div class="wrap">
@@ -294,6 +336,29 @@ a[href^="tel:"]{unicode-bidi:isolate}
   </div>
 </footer>
 
+
+<!-- Student Performance -->
+<div class="perf-view" id="student-performance" aria-hidden="true">
+  <div class="wrap">
+    <div class="perf-hero">
+      <h2 id="perfTitle"></h2>
+      <p id="perfSub"></p>
+      <button type="button" class="perf-close" id="perfClose"></button>
+    </div>
+    <div class="perf-stats" id="perfStats"></div>
+    <div class="perf-books" id="perfBooks"></div>
+    <h3 class="perf-h3" id="perfTopTitle"></h3>
+    <div class="perf-top" id="perfTop"></div>
+    <h3 class="perf-h3" id="perfAllTitle"></h3>
+    <input class="perf-search" id="perfSearch" type="search">
+    <div class="perf-table-wrap"><table class="perf-table">
+      <thead><tr id="perfHead"></tr></thead>
+      <tbody id="perfBody"></tbody>
+    </table><div class="perf-none" id="perfNone" style="display:none"></div></div>
+    <p class="perf-note" id="perfNote"></p>
+  </div>
+</div>
+
 <a class="float-call" href="tel:+8801711229758">📞 কল করুন</a>
 
 <script>
@@ -322,6 +387,64 @@ function setLang(lang){
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 var saved='en';try{saved=localStorage.getItem('ma-lang')||'en'}catch(e){}
 setLang(['bn','en','ar'].indexOf(saved)>=0?saved:'en');
+</script>
+
+<script>
+(function(){
+var PERF_DATA={"date":"2026-12-22","books":["الطريق الى العربيه","الطريق الى الصراف","التمرين الكتابي على الطريق الى العربي"],"students":[["STU-001","মো: হাবিবুর রহমান ইশতিয়াক",226,null,null],["STU-007","মাহমুদুল হক্ব সাজিদ",206,null,null],["STU-005","মো: সিয়াম হুসাইন",152,null,null],["STU-027","মো: মারুফ",129,null,null],["STU-014","মো: তানভীর",128,null,null],["STU-002","মো: নোমান আহমাদ",127,null,null],["STU-010","মো: আবু তালহা",120,null,null],["STU-017","মো: মুত্তাকীউর রহমান",120,null,null],["STU-028","খালিদ হাসান",120,null,null],["STU-009","মো: সাইদ আহমাদ",116,null,null],["STU-008","মো: মাহিম",104,null,null],["STU-012","নাসিদ সাত্তার",104,null,null],["STU-018","মো: উবাদা",104,null,null],["STU-006","মো: নাইমুর রহমান ইমতিয়াজ",104,null,null],["STU-015","মো: সাজিদুর রহমান",92,null,null],["STU-011","ইকরামুল হাসান উসমানী",90,null,null],["STU-016","মো: আরশাদ",null,70,null],["STU-021","সাআদ ইফাদ",null,70,null],["STU-013","আবু সাইদ",8,null,null],["STU-024","মো: এমদাদুল্লাহ",null,null,null]]};
+var L={
+ bn:{btn:'🏆 ছাত্রদের পারফরম্যান্স',title:'ছাত্রদের দৈনন্দিন পারফরম্যান্স',sub:'তিনটি আরবি কিতাব থেকে প্রতিদিনের পড়া পৃষ্ঠা ও সেরা ১০ র‍্যাংকিং',date:'সর্বশেষ তথ্য: ২২ ডিসেম্বর ২০২৬',close:'✕ বন্ধ করুন',students:'মোট ছাত্র',entered:'তথ্য দেওয়া হয়েছে',pages:'মোট পৃষ্ঠা',top:'সেরা ছাত্র',top10:'🏆 সেরা ১০',all:'সব ছাত্রের তালিকা',search:'ছাত্রের নাম খুঁজুন…',rank:'র‍্যাংক',name:'ছাত্রের নাম',book:'কিতাব',total:'মোট পৃষ্ঠা',pageUnit:'পৃষ্ঠা',none:'কোনো ছাত্র পাওয়া যায়নি',note:'প্রতিদিনের পড়ার হিসাব থেকে এই তালিকা হালনাগাদ করা হয়।'},
+ en:{btn:'🏆 Student Performance',title:'Student Daily Performance',sub:'Daily pages read from the three Arabic books, with the Top 10 ranking',date:'Latest data: 22 December 2026',close:'✕ Close',students:'Total Students',entered:'Entries Recorded',pages:'Total Pages',top:'Top Student',top10:'🏆 Top 10',all:'All Students',search:'Search student name…',rank:'Rank',name:'Student',book:'Book',total:'Total Pages',pageUnit:'pages',none:'No student found',note:'This list is updated from the daily reading records.'},
+ ar:{btn:'🏆 أداء الطلاب',title:'الأداء اليومي للطلاب',sub:'الصفحات اليومية من الكتب العربية الثلاثة مع ترتيب أفضل عشرة',date:'آخر تحديث: ٢٢ ديسمبر ٢٠٢٦',close:'✕ إغلاق',students:'مجموع الطلاب',entered:'تم تسجيلها',pages:'مجموع الصفحات',top:'أفضل طالب',top10:'🏆 أفضل عشرة',all:'قائمة جميع الطلاب',search:'ابحث عن اسم الطالب…',rank:'الترتيب',name:'الطالب',book:'الكتاب',total:'مجموع الصفحات',pageUnit:'صفحة',none:'لم يتم العثور على طالب',note:'تُحدَّث هذه القائمة من سجلات القراءة اليومية.'}
+};
+var view=document.getElementById('student-performance'),btn=document.getElementById('perfBtn');
+function lang(){var l=document.documentElement.lang;return L[l]?l:'en'}
+function num(n){var loc={bn:'bn-BD',en:'en-US',ar:'ar-EG'}[lang()];try{return n.toLocaleString(loc)}catch(e){return ''+n}}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function rows(){var prev=null,rank=0;return PERF_DATA.students.map(function(st,i){var tot=st.slice(2).reduce(function(a,b){return a+(b||0)},0);var has=st.slice(2).some(function(x){return x!==null});if(has&&tot!==prev){rank=i+1;prev=tot}return{code:st[0],name:st[1],b:[st[2],st[3],st[4]],tot:has?tot:null,rank:has?rank:null}})}
+function render(){
+ var t=L[lang()],R=rows();
+ btn.textContent=t.btn;
+ document.getElementById('perfTitle').textContent=t.title;
+ document.getElementById('perfSub').textContent=t.sub+' · '+t.date;
+ document.getElementById('perfClose').textContent=t.close;
+ var entered=R.filter(function(r){return r.tot!==null}).length;
+ var total=R.reduce(function(a,r){return a+(r.tot||0)},0);
+ document.getElementById('perfStats').innerHTML=
+  '<div class="perf-stat"><b>'+num(R.length)+'</b><span>'+t.students+'</span></div>'+
+  '<div class="perf-stat"><b>'+num(entered)+'</b><span>'+t.entered+'</span></div>'+
+  '<div class="perf-stat"><b>'+num(total)+'</b><span>'+t.pages+'</span></div>'+
+  '<div class="perf-stat"><b style="font-size:19px">'+esc(R[0].name)+'</b><span>'+t.top+' · '+num(R[0].tot)+' '+t.pageUnit+'</span></div>';
+ document.getElementById('perfBooks').innerHTML=PERF_DATA.books.map(function(b,i){return '<div class="perf-book">'+num(i+1)+'. '+esc(b)+'</div>'}).join('');
+ document.getElementById('perfTopTitle').textContent=t.top10;
+ var medals=['👑','🥈','🥉'];
+ document.getElementById('perfTop').innerHTML=R.slice(0,10).map(function(r){
+  return '<div class="perf-row"><div class="perf-rank r'+r.rank+'">'+(medals[r.rank-1]||num(r.rank))+'</div><div class="perf-name"><b>'+esc(r.name)+'</b><small>'+r.code+'</small></div><div class="perf-pages">'+num(r.tot)+' '+t.pageUnit+'</div></div>'}).join('');
+ document.getElementById('perfAllTitle').textContent=t.all;
+ var search=document.getElementById('perfSearch');search.placeholder=t.search;
+ document.getElementById('perfHead').innerHTML='<th>'+t.rank+'</th><th>'+t.name+'</th><th>'+t.book+' '+num(1)+'</th><th>'+t.book+' '+num(2)+'</th><th>'+t.book+' '+num(3)+'</th><th>'+t.total+'</th>';
+ renderTable();
+ document.getElementById('perfNote').textContent=t.note;
+}
+function renderTable(){
+ var t=L[lang()],q=(document.getElementById('perfSearch').value||'').trim();
+ var R=rows().filter(function(r){return !q||r.name.indexOf(q)>=0||r.code.toLowerCase().indexOf(q.toLowerCase())>=0});
+ document.getElementById('perfBody').innerHTML=R.map(function(r){
+  function c(v){return '<td>'+(v===null?'—':num(v))+'</td>'}
+  return '<tr><td>'+(r.rank===null?'—':num(r.rank))+'</td><td><b>'+esc(r.name)+'</b><br><small style="color:var(--muted)">'+r.code+'</small></td>'+c(r.b[0])+c(r.b[1])+c(r.b[2])+'<td class="tot">'+(r.tot===null?'—':num(r.tot))+'</td></tr>'}).join('');
+ document.getElementById('perfNone').style.display=R.length?'none':'block';
+ document.getElementById('perfNone').textContent=t.none;
+}
+function open(){render();view.classList.add('open');view.setAttribute('aria-hidden','false');view.scrollTop=0;document.body.style.overflow='hidden';if(location.hash!=='#student-performance')history.pushState(null,'','#student-performance')}
+function close(){view.classList.remove('open');view.setAttribute('aria-hidden','true');document.body.style.overflow='';if(location.hash==='#student-performance')history.pushState(null,'',location.pathname+location.search)}
+btn.addEventListener('click',open);
+document.getElementById('perfClose').addEventListener('click',close);
+document.getElementById('perfSearch').addEventListener('input',renderTable);
+document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,0)})});
+window.addEventListener('hashchange',function(){if(location.hash==='#student-performance')open();else if(view.classList.contains('open'))close()});
+render();
+if(location.hash==='#student-performance')open();
+})();
 </script>
 </body>
 </html>
