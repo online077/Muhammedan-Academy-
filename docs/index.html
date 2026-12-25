@@ -226,6 +226,13 @@ a[href^="tel:"]{unicode-bidi:isolate}
 .att-wrap.locked td.day:active{background:inherit}
 .att-wrap.locked td.day.p:active{background:#dcf5e8}
 .att-wrap.locked td.day.a:active{background:#fde2e2}
+
+/* Feature panels: hidden until tile tapped */
+.feat-panel{display:none}
+.feat-panel.open{display:block;animation:featIn .35s ease}
+@keyframes featIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.feat-close{display:block;margin:0 auto 22px;background:linear-gradient(135deg,var(--emerald),var(--navy2));color:#fff;border:2px solid var(--gold);padding:9px 26px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.feat-tile.active{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -398,7 +405,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 </section>
 
 <!-- Admission -->
-<section id="admission" class="alt">
+<section id="admission" class="alt feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>Admission</small><h2>ভর্তি তথ্য ও আবেদন</h2><div class="line"></div></div>
     <div class="adm">
@@ -434,7 +441,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 </section>
 
 <!-- News & Events -->
-<section id="news">
+<section id="news" class="feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>News &amp; Events</small><h2>সংবাদ ও অনুষ্ঠান</h2><div class="line"></div></div>
     <div class="notice-card" id="notice-board">
@@ -447,7 +454,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 
 
 <!-- Class Routine -->
-<section id="routine" class="alt">
+<section id="routine" class="alt feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>Class Routine</small><h2>দৈনন্দিন ক্লাস রুটিন</h2><div class="line"></div></div>
     <div class="routine">
@@ -462,7 +469,7 @@ a[href^="tel:"]{unicode-bidi:isolate}
 
 <!-- Exam Results -->
 
-<section id="student-profile">
+<section id="student-profile" class="feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>Student Profile</small><h2>শিক্ষার্থীর প্রোফাইল</h2><div class="line"></div></div>
     <input class="perf-search" id="spSearch" type="search" placeholder="শিক্ষার্থীর নাম লিখুন">
@@ -472,14 +479,14 @@ a[href^="tel:"]{unicode-bidi:isolate}
   </div>
 </section>
 
-<section id="attendance">
+<section id="attendance" class="feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>Attendance</small><h2>উপস্থিতি</h2><div class="line"></div></div>
     <div id="attBody"></div>
   </div>
 </section>
 
-<section id="results">
+<section id="results" class="feat-panel">
   <div class="wrap">
     <div class="sec-head"><small>Exam Results</small><h2>পরীক্ষার ফলাফল</h2><div class="line"></div></div>
     <div class="result-box">
@@ -709,7 +716,60 @@ var card='<div id="reportCard" style="max-width:580px;margin:22px auto;backgroun
 out.innerHTML=card;if(scroll){out.scrollIntoView({behavior:'smooth',block:'start'})}}
 function printCard(){var c=document.getElementById('reportCard');if(!c)return;
 var w=window.open('','_blank');var dir=document.documentElement.dir||'ltr';
-w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy — Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}</scr'+'ipt></body></body></html>');
+w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy — Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}</scr'+'ipt>
+<script>
+(function(){
+var PANELS=['admission','news','routine','student-profile','attendance','results'];
+var ALIAS={'notice-board':'news'};
+var CLOSE={bn:'✕ বন্ধ করুন',en:'✕ Close',ar:'✕ إغلاق'};
+function lang(){var l=document.documentElement.lang;return CLOSE[l]?l:'en'}
+function closeLabel(){document.querySelectorAll('.feat-close').forEach(function(b){b.textContent=CLOSE[lang()]})}
+PANELS.forEach(function(id){
+ var sec=document.getElementById(id);if(!sec)return;
+ var wrap=sec.querySelector('.wrap')||sec;
+ var b=document.createElement('button');b.type='button';b.className='feat-close';b.textContent=CLOSE[lang()];
+ b.addEventListener('click',function(){closeAll(true)});
+ wrap.insertBefore(b,wrap.firstChild);
+});
+function closeAll(scrollBack){
+ PANELS.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open')});
+ document.querySelectorAll('.feat-tile.active').forEach(function(t){t.classList.remove('active')});
+ if(scrollBack){history.pushState(null,'',location.pathname+location.search);
+  var f=document.getElementById('features');if(f)f.scrollIntoView({behavior:'smooth'})}
+}
+function openPanel(id,scroll){
+ id=ALIAS[id]||id;
+ if(PANELS.indexOf(id)<0)return false;
+ PANELS.forEach(function(pid){var el=document.getElementById(pid);if(el)el.classList.toggle('open',pid===id)});
+ document.querySelectorAll('.feat-tile').forEach(function(t){
+   var h=t.getAttribute('href')||'';
+   t.classList.toggle('active',(ALIAS[h.slice(1)]||h.slice(1))===id)});
+ closeLabel();
+ if(scroll!==false){var el=document.getElementById(id);
+   setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30)}
+ return true;
+}
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ var id=(a.getAttribute('href')||'').slice(1);
+ if(PANELS.indexOf(ALIAS[id]||id)>=0){
+   e.preventDefault();
+   history.pushState(null,'','#'+id);
+   openPanel(id,true);
+ }
+});
+window.addEventListener('hashchange',function(){
+ var id=location.hash.slice(1);
+ if(PANELS.indexOf(ALIAS[id]||id)>=0)openPanel(id,true);
+});
+document.querySelectorAll('.lang-switch button').forEach(function(b){
+ b.addEventListener('click',function(){setTimeout(closeLabel,50)})});
+var startId=location.hash.slice(1);
+if(PANELS.indexOf(ALIAS[startId]||startId)>=0)openPanel(startId,true);
+})();
+</script>
+</body></body></html>');
 w.document.close();}
 /* Manual canvas renderer — no external library/CDN needed (works offline) */
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
