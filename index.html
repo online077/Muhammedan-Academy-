@@ -228,11 +228,26 @@ a[href^="tel:"]{unicode-bidi:isolate}
 .att-wrap.locked td.day.a:active{background:#fde2e2}
 
 /* Feature panels: hidden until tile tapped */
-.feat-panel{display:none}
-.feat-panel.open{display:block;animation:featIn .35s ease}
+.feat-panel{display:block}
 @keyframes featIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .feat-close{display:block;margin:0 auto 22px;background:linear-gradient(135deg,var(--emerald),var(--navy2));color:#fff;border:2px solid var(--gold);padding:9px 26px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
 .feat-tile.active{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Layout restore fix 2026-12-25 */
+html,body{overflow-x:hidden;max-width:100%}
+img,video,iframe{max-width:100%}
+.wrap{width:100%}
+.grid>* ,.quick>*,.feat-grid>*,.sp-grid>*,.perf-stats>*,.perf-books>*{min-width:0}
+.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:760px){.feat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.feat-tile{height:100%;overflow-wrap:break-word}
+.feat-group.students{padding:26px 22px}
+@media(max-width:560px){.feat-group.students{padding:20px 14px}.feat-tile{padding:18px 10px}.feat-tile b{font-size:16px}.feat-tile span{font-size:13px}.card{padding:20px 16px}section{padding:42px 0}.contact-card .big{font-size:19px;overflow-wrap:break-word}}
+.map-box{max-width:1080px;margin-left:auto;margin-right:auto}
+#contact .map-box{margin-top:26px}
+section .map-box{width:calc(100% - 36px)}
+.att-wrap{max-width:100%}
+.result-box,.feat-form,.notice-card,.routine{max-width:100%}
 </style>
 </head>
 <body>
@@ -524,8 +539,8 @@ a[href^="tel:"]{unicode-bidi:isolate}
     </div>
   </div>
 
-    <div class="map-box"><iframe title="Mohammedan Academy Map" loading="lazy" src="https://www.google.com/maps?q=1513%20Italy%20Tower%2C%20Italy%20Market%2C%20Paterbag%20Road%2C%20South%20Dhania%2C%20Kadamtoli%2C%20Jatrabari%2C%20Dhaka%201237&output=embed"></iframe></div>
-    <p style="text-align:center"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1513+Italy+Tower,+Italy+Market,+Paterbag+Road,+South+Dhania,+Kadamtoli,+Jatrabari,+Dhaka+1237">Google Map-এ অবস্থান দেখুন ↗</a></p>
+  <div class="wrap"><div class="map-box"><iframe title="Mohammedan Academy Map" loading="lazy" src="https://www.google.com/maps?q=1513%20Italy%20Tower%2C%20Italy%20Market%2C%20Paterbag%20Road%2C%20South%20Dhania%2C%20Kadamtoli%2C%20Jatrabari%2C%20Dhaka%201237&output=embed"></iframe></div>
+    <p style="text-align:center"><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=1513+Italy+Tower,+Italy+Market,+Paterbag+Road,+South+Dhania,+Kadamtoli,+Jatrabari,+Dhaka+1237">Google Map-এ অবস্থান দেখুন ↗</a></p></div>
 </section>
 
 <a class="wa-float" target="_blank" rel="noopener" href="https://wa.me/8801711229758" aria-label="WhatsApp">💬 WhatsApp</a>
@@ -714,62 +729,9 @@ var card='<div id="reportCard" style="max-width:580px;margin:22px auto;backgroun
 +'<div style="text-align:center;color:#8a97a5;font-size:12.5px;padding:0 18px 18px">'+t.addr+'</div></div>'
 +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:4px 0 8px"><button onclick="downloadCardImage(this)" style="background:linear-gradient(135deg,#047857,#c6a15b);color:#fff;border:none;padding:14px 32px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(4,120,87,.35)">'+t.pdf+'</button><button onclick="printCard()" style="background:#fff;color:#064e3b;border:2px solid #047857;padding:12px 26px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer">'+t.print+'</button></div><div id="pdfStatus" style="text-align:center;margin:10px auto 4px;max-width:580px;font-weight:700"></div>';
 out.innerHTML=card;if(scroll){out.scrollIntoView({behavior:'smooth',block:'start'})}}
-function printCard(){var c=document.getElementById('reportCard');if(!c)return;
-var w=window.open('','_blank');var dir=document.documentElement.dir||'ltr';
-w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy — Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}</scr'+'ipt>
-<script>
-(function(){
-var PANELS=['admission','news','routine','student-profile','attendance','results'];
-var ALIAS={'notice-board':'news'};
-var CLOSE={bn:'✕ বন্ধ করুন',en:'✕ Close',ar:'✕ إغلاق'};
-function lang(){var l=document.documentElement.lang;return CLOSE[l]?l:'en'}
-function closeLabel(){document.querySelectorAll('.feat-close').forEach(function(b){b.textContent=CLOSE[lang()]})}
-PANELS.forEach(function(id){
- var sec=document.getElementById(id);if(!sec)return;
- var wrap=sec.querySelector('.wrap')||sec;
- var b=document.createElement('button');b.type='button';b.className='feat-close';b.textContent=CLOSE[lang()];
- b.addEventListener('click',function(){closeAll(true)});
- wrap.insertBefore(b,wrap.firstChild);
-});
-function closeAll(scrollBack){
- PANELS.forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open')});
- document.querySelectorAll('.feat-tile.active').forEach(function(t){t.classList.remove('active')});
- if(scrollBack){history.pushState(null,'',location.pathname+location.search);
-  var f=document.getElementById('features');if(f)f.scrollIntoView({behavior:'smooth'})}
-}
-function openPanel(id,scroll){
- id=ALIAS[id]||id;
- if(PANELS.indexOf(id)<0)return false;
- PANELS.forEach(function(pid){var el=document.getElementById(pid);if(el)el.classList.toggle('open',pid===id)});
- document.querySelectorAll('.feat-tile').forEach(function(t){
-   var h=t.getAttribute('href')||'';
-   t.classList.toggle('active',(ALIAS[h.slice(1)]||h.slice(1))===id)});
- closeLabel();
- if(scroll!==false){var el=document.getElementById(id);
-   setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},30)}
- return true;
-}
-document.addEventListener('click',function(e){
- var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
- if(!a)return;
- var id=(a.getAttribute('href')||'').slice(1);
- if(PANELS.indexOf(ALIAS[id]||id)>=0){
-   e.preventDefault();
-   history.pushState(null,'','#'+id);
-   openPanel(id,true);
- }
-});
-window.addEventListener('hashchange',function(){
- var id=location.hash.slice(1);
- if(PANELS.indexOf(ALIAS[id]||id)>=0)openPanel(id,true);
-});
-document.querySelectorAll('.lang-switch button').forEach(function(b){
- b.addEventListener('click',function(){setTimeout(closeLabel,50)})});
-var startId=location.hash.slice(1);
-if(PANELS.indexOf(ALIAS[startId]||startId)>=0)openPanel(startId,true);
-})();
-</script>
-</body></body></html>');
+window.printCard=function(){var c=document.getElementById('reportCard');if(!c)return;
+var w=window.open('','_blank');if(!w)return;var dir=document.documentElement.dir||'ltr';
+w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy \u2014 Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}<\/scr'+'ipt></body></html>');
 w.document.close();}
 /* Manual canvas renderer — no external library/CDN needed (works offline) */
 function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
@@ -827,9 +789,9 @@ ctx.fillStyle=b[4];ctx.font='900 48px '+F;ctx.fillText(b[1]+b[2],bx+boxW/2,y+88,
 ctx.fillStyle='#8a97a5';ctx.font='600 25px '+F;ctx.textAlign='center';
 ctx.fillText(t.addr,W/2,H-52,W-90);
 return cv;}
-function shareCardImage(){if(!window.__cardBlob)return;var f=new File([window.__cardBlob],window.__cardFileName||'Mohammedan-Academy-Result.png',{type:'image/png'});
+window.shareCardImage=function(){if(!window.__cardBlob)return;var f=new File([window.__cardBlob],window.__cardFileName||'Mohammedan-Academy-Result.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Mohammedan Academy Result Card'}).catch(function(){})}}
-function downloadCardImage(btn){
+window.downloadCardImage=function(btn){
 var l=document.documentElement.lang,t=MSG[l]||MSG.en,orig=btn.innerHTML;
 var st=document.getElementById('pdfStatus');
 btn.disabled=true;btn.innerHTML=t.pdfWait;if(st)st.innerHTML='<span style="color:#065f46">'+t.pdfWait+'</span>';
