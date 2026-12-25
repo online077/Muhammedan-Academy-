@@ -202,6 +202,25 @@ a[href^="tel:"]{unicode-bidi:isolate}
 .att-badge{display:inline-block;padding:3px 12px;border-radius:999px;font-weight:700;font-size:14px}
 .att-present{background:#dcf5e8;color:#047857}.att-absent{background:#fde2e2;color:#b42318}
 .att-empty{text-align:center;background:#fff;border-radius:16px;padding:28px 18px;box-shadow:0 4px 20px rgba(11,35,64,.08);color:var(--muted);font-size:17px}
+.att-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.att-controls button{background:var(--emerald,#047857);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;cursor:pointer}
+.att-month{font-size:20px;font-weight:800;color:var(--navy);min-width:170px;text-align:center}
+.att-help{text-align:center;color:var(--muted);margin:0 auto 12px;max-width:720px;line-height:1.6}
+.att-summary{text-align:center;font-weight:700;color:var(--navy);margin-bottom:10px}
+.att-wrap{overflow-x:auto;background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(11,35,64,.09);-webkit-overflow-scrolling:touch}
+.att-table{border-collapse:separate;border-spacing:0;min-width:100%}
+.att-table th,.att-table td{border-bottom:1px solid #eef2f6;border-inline-end:1px solid #eef2f6;padding:0;text-align:center;white-space:nowrap}
+.att-table thead th{background:var(--navy);color:#fff;padding:10px 4px;font-size:14px;min-width:38px}
+.att-table thead th.today{background:var(--gold,#c6a15b);color:#10233f}
+.att-table td.day{min-width:38px;height:42px;cursor:pointer;font-size:19px;font-weight:800;user-select:none;-webkit-tap-highlight-color:transparent}
+.att-table td.day:active{background:#fef3c7}
+.att-table td.day.today{background:#fff7e0}
+.att-table td.day.p{color:#047857;background:#dcf5e8}
+.att-table td.day.a{color:#b42318;background:#fde2e2}
+.att-table .att-name{position:sticky;inset-inline-start:0;z-index:2;background:#fff;text-align:start;padding:8px 12px;min-width:170px;max-width:220px;white-space:normal;font-weight:700;color:var(--navy);box-shadow:2px 0 6px rgba(11,35,64,.06)}
+.att-table thead .att-name{background:var(--navy);color:#fff;z-index:3}
+.att-table td.att-total{font-weight:800;color:var(--emerald2,#047857);padding:8px 10px;background:#f6fbf8}
+.att-note{text-align:center;color:var(--muted);font-size:14px;margin-top:10px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -796,9 +815,9 @@ document.getElementById('rollInput').addEventListener('keydown',function(e){if(e
 var ATTENDANCE=[];
 var PERF=[["STU-001","মো: হাবিবুর রহমান ইশতিয়াক",226],["STU-007","মাহমুদুল হক্ব সাজিদ",206],["STU-005","মো: সিয়াম হুসাইন",152],["STU-027","মো: মারুফ",129],["STU-014","মো: তানভীর",128],["STU-002","মো: নোমান আহমাদ",127],["STU-010","মো: আবু তালহা",120],["STU-017","মো: মুত্তাকীউর রহমান",120],["STU-028","খালিদ হাসান",120],["STU-009","মো: সাইদ আহমাদ",116],["STU-008","মো: মাহিম",104],["STU-012","নাসিদ সাত্তার",104],["STU-018","মো: উবাদা",104],["STU-006","মো: নাইমুর রহমান ইমতিয়াজ",104],["STU-015","মো: সাজিদুর রহমান",92],["STU-011","ইকরামুল হাসান উসমানী",90],["STU-016","মো: আরশাদ",70],["STU-021","সাআদ ইফাদ",70],["STU-013","আবু সাইদ",8],["STU-024","মো: এমদাদুল্লাহ",null]];
 var EXAM=[["Md. Sayed Ahmad","মো: সাইদ আহমাদ",485,"5.00",1],["Md. Shahin Alam","",483,"5.00",2],["Md. Habibur Rahman Ishtiaq","মো: হাবিবুর রহমান ইশতিয়াক",481,"5.00",3],["Mahmudul Haq Sajid","মাহমুদুল হক্ব সাজিদ",470,"5.00",4],["Abu Sayed","আবু সাইদ",450,"5.00",5],["Md. Siam Hossain","মো: সিয়াম হুসাইন",448,"5.00",6],["Ikramul Hasan Usmani","ইকরামুল হাসান উসমানী",427,"5.00",7],["Md. Muttaqiur Rahman","মো: মুত্তাকীউর রহমান",425,"5.00",8],["Naim Mohammad","",399,"4.30",9],["Md. Noman Ahmad","মো: নোমান আহমাদ",396,"4.40",10],["Md. Tanvir","মো: তানভীর",383,"4.40",11],["Md. Abu Talha","মো: আবু তালহা",367,"4.20",12],["Nasid Sattar","নাসিদ সাত্তার",353,"3.90",13],["Md. Naimur Rahman Imtiaz","মো: নাইমুর রহমান ইমতিয়াজ",346,"3.60",14],["Md. Mahim","মো: মাহিম",336,"3.80",15],["Md. Sajidur Rahman","মো: সাজিদুর রহমান",318,"3.30",16],["Mohammad Bin Hanif","",317,"3.50",17],["Md. Ubada","মো: উবাদা",296,"2.90",18],["Md. Maruf","মো: মারুফ",295,"3.00",19],["Saad Ifad","সাআদ ইফাদ",234,"1.80",20],["Ahmad Labib","",230,"Fail",null],["Md. Najim Uddin","",174,"Fail",null],["Md. Arafat Hossain","",170,"Fail",null],["Md. Arshad","মো: আরশাদ",166,"Fail",null],["Md. Emdadullah","মো: এমদাদুল্লাহ",146,"Fail",null],["Md. Yasin","",101,"Fail",null],["Md. Deen Islam","",92,"Fail",null]];
-var L={bn:{search:'শিক্ষার্থীর নাম লিখুন',cls:'শ্রেণি',className:'প্রথম বর্ষ',merit:'মেধা অবস্থান (রোল)',exam:'অর্ধবার্ষিক মোট',gpa:'GPA',pages:'দৈনন্দিন পড়া (পৃষ্ঠা)',code:'ছাত্র কোড',none:'কোনো শিক্ষার্থী পাওয়া যায়নি',note:'সকল শিক্ষার্থী প্রথম বর্ষের। দৈনন্দিন পড়ার তথ্য: ২২ ডিসেম্বর ২০২৬।',attEmpty:'🕙 আজকের উপস্থিতি শীঘ্রই আপডেট হবে',present:'উপস্থিত',absent:'অনুপস্থিত',date:'তারিখ',name:'শিক্ষার্থীর নাম',status:'অবস্থা'},
-en:{search:'Enter student name',cls:'Class',className:'First Year',merit:'Merit Position (Roll)',exam:'Half-Yearly Total',gpa:'GPA',pages:'Daily Reading (pages)',code:'Student Code',none:'No student found',note:'All students are in First Year. Daily reading data: 22 December 2026.',attEmpty:"🕙 Today's attendance will be updated soon",present:'Present',absent:'Absent',date:'Date',name:'Student Name',status:'Status'},
-ar:{search:'أدخل اسم الطالب',cls:'الصف',className:'السنة الأولى',merit:'الترتيب (الرقم)',exam:'مجموع نصف السنة',gpa:'المعدل',pages:'القراءة اليومية (صفحة)',code:'رمز الطالب',none:'لم يتم العثور على طالب',note:'جميع الطلاب في السنة الأولى. بيانات القراءة اليومية: ٢٢ ديسمبر ٢٠٢٦.',attEmpty:'🕙 سيتم تحديث حضور اليوم قريبًا',present:'حاضر',absent:'غائب',date:'التاريخ',name:'اسم الطالب',status:'الحالة'}};
+var L={bn:{search:'শিক্ষার্থীর নাম লিখুন',cls:'শ্রেণি',className:'প্রথম বর্ষ',merit:'মেধা অবস্থান (রোল)',exam:'অর্ধবার্ষিক মোট',gpa:'GPA',pages:'দৈনন্দিন পড়া (পৃষ্ঠা)',code:'ছাত্র কোড',none:'কোনো শিক্ষার্থী পাওয়া যায়নি',note:'সকল শিক্ষার্থী প্রথম বর্ষের। দৈনন্দিন পড়ার তথ্য: ২২ ডিসেম্বর ২০২৬।',attEmpty:'🕙 আজকের উপস্থিতি শীঘ্রই আপডেট হবে',present:'উপস্থিত',absent:'অনুপস্থিত',date:'তারিখ',name:'শিক্ষার্থীর নাম',status:'অবস্থা',attHelp:'হাজিরা খাতা: তারিখের খালি ঘরে চাপ দিন — প্রথম চাপে ✓ উপস্থিত, আবার চাপে ✗ অনুপস্থিত, আবার চাপে খালি। পাশে টেনে সব তারিখ দেখুন।',attNote:'হাজিরার চিহ্ন এই ফোন/ব্রাউজারেই সেভ থাকবে।',attTotal:'মোট উপস্থিত',attToday:'আজ',months:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর']},
+en:{search:'Enter student name',cls:'Class',className:'First Year',merit:'Merit Position (Roll)',exam:'Half-Yearly Total',gpa:'GPA',pages:'Daily Reading (pages)',code:'Student Code',none:'No student found',note:'All students are in First Year. Daily reading data: 22 December 2026.',attEmpty:"🕙 Today's attendance will be updated soon",present:'Present',absent:'Absent',date:'Date',name:'Student Name',status:'Status',attHelp:'Attendance register: tap a date cell — first tap ✓ Present, tap again ✗ Absent, tap again to clear. Swipe sideways to see all dates.',attNote:'Attendance marks are saved on this phone/browser.',attTotal:'Total Present',attToday:'Today',months:['January','February','March','April','May','June','July','August','September','October','November','December']},
+ar:{search:'أدخل اسم الطالب',cls:'الصف',className:'السنة الأولى',merit:'الترتيب (الرقم)',exam:'مجموع نصف السنة',gpa:'المعدل',pages:'القراءة اليومية (صفحة)',code:'رمز الطالب',none:'لم يتم العثور على طالب',note:'جميع الطلاب في السنة الأولى. بيانات القراءة اليومية: ٢٢ ديسمبر ٢٠٢٦.',attEmpty:'🕙 سيتم تحديث حضور اليوم قريبًا',present:'حاضر',absent:'غائب',date:'التاريخ',name:'اسم الطالب',status:'الحالة',attHelp:'سجل الحضور: اضغط على خلية التاريخ — الضغطة الأولى ✓ حاضر، والثانية ✗ غائب، والثالثة للمسح. اسحب جانبيًا لرؤية جميع التواريخ.',attNote:'تُحفظ علامات الحضور على هذا الهاتف/المتصفح.',attTotal:'مجموع الحضور',attToday:'اليوم',months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']}};
 function lang(){var l=document.documentElement.lang;return L[l]?l:'en'}
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var perfByName={};PERF.forEach(function(p){perfByName[p[1]]=p});
@@ -817,10 +836,48 @@ function render(){
   return '<div class="sp-card"><h3>🎓 '+esc(p.name)+'</h3>'+(p.bn&&p.bn!==p.name?'<div class="sub">'+esc(p.bn)+'</div>':'<div class="sub"></div>')+'<div class="sp-rows">'+rows+'</div></div>'}).join('');
  var none=document.getElementById('spNone');none.style.display=list.length?'none':'block';none.textContent=t.none;
  document.getElementById('spNote').textContent=t.note;
- var att=document.getElementById('attBody');
- if(!ATTENDANCE.length){att.innerHTML='<div class="att-empty">'+t.attEmpty+'</div>'}
- else{var d=ATTENDANCE[ATTENDANCE.length-1];var rows=(d.present||[]).map(function(n){return '<tr><td><b>'+esc(n)+'</b></td><td><span class="att-badge att-present">✅ '+t.present+'</span></td></tr>'}).join('')+(d.absent||[]).map(function(n){return '<tr><td><b>'+esc(n)+'</b></td><td><span class="att-badge att-absent">❌ '+t.absent+'</span></td></tr>'}).join('');
- att.innerHTML='<p class="perf-rest-note">'+t.date+': '+esc(d.date)+'</p><div class="perf-table-wrap"><table class="perf-table"><thead><tr><th>'+t.name+'</th><th>'+t.status+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+ renderAttendance(t);
+}
+var attOffset=0;
+function attMarks(){try{return JSON.parse(localStorage.getItem('ma-attendance-v1')||'{}')}catch(e){return{}}}
+function attSave(m){try{localStorage.setItem('ma-attendance-v1',JSON.stringify(m))}catch(e){}}
+function attNum(n){var l=lang(),d=String(n);if(l==='bn')return d.replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]});if(l==='ar')return d.replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]});return d}
+function renderAttendance(t){
+ t=t||L[lang()];
+ var now=new Date(),base=new Date(now.getFullYear(),now.getMonth()+attOffset,1);
+ var y=base.getFullYear(),mo=base.getMonth(),days=new Date(y,mo+1,0).getDate();
+ var key=y+'-'+String(mo+1).padStart(2,'0'),marks=attMarks(),mm=marks[key]||{};
+ var isThisMonth=(y===now.getFullYear()&&mo===now.getMonth()),todayD=now.getDate();
+ var names=profiles.map(function(p){return p.bn||p.name});
+ var tp=0,ta=0;
+ if(isThisMonth)names.forEach(function(n){var v=(mm[n]||{})[todayD];if(v==='p')tp++;if(v==='a')ta++});
+ var head='<tr><th class="att-name">'+t.name+'</th>';
+ for(var d=1;d<=days;d++)head+='<th class="'+(isThisMonth&&d===todayD?'today':'')+'">'+attNum(d)+'</th>';
+ head+='<th>'+t.attTotal+'</th></tr>';
+ var rows=names.map(function(n){
+  var cells='',total=0;
+  for(var d=1;d<=days;d++){var v=(mm[n]||{})[d]||'';if(v==='p')total++;
+   cells+='<td class="day '+v+(isThisMonth&&d===todayD?' today':'')+'" data-name="'+esc(n)+'" data-day="'+d+'" role="button" aria-label="'+esc(n)+' '+d+'">'+(v==='p'?'✓':v==='a'?'✗':'')+'</td>'}
+  return '<tr><td class="att-name">'+esc(n)+'</td>'+cells+'<td class="att-total">'+attNum(total)+'</td></tr>'}).join('');
+ document.getElementById('attBody').innerHTML=
+  '<div class="att-controls"><button type="button" id="attPrev" aria-label="Previous month">‹</button><div class="att-month">'+t.months[mo]+' '+attNum(y)+'</div><button type="button" id="attNext" aria-label="Next month">›</button></div>'+
+  '<p class="att-help">'+t.attHelp+'</p>'+
+  (isThisMonth?'<div class="att-summary">'+t.attToday+' ('+attNum(todayD)+' '+t.months[mo]+'): ✓ '+t.present+' '+attNum(tp)+' · ✗ '+t.absent+' '+attNum(ta)+'</div>':'')+
+  '<div class="att-wrap"><table class="att-table"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div>'+
+  '<p class="att-note">💾 '+t.attNote+'</p>';
+ document.getElementById('attPrev').addEventListener('click',function(){attOffset--;renderAttendance()});
+ document.getElementById('attNext').addEventListener('click',function(){attOffset++;renderAttendance()});
+ document.querySelectorAll('#attBody td.day').forEach(function(cell){
+  cell.addEventListener('click',function(){
+   var name=cell.getAttribute('data-name'),day=cell.getAttribute('data-day');
+   var all=attMarks();all[key]=all[key]||{};all[key][name]=all[key][name]||{};
+   var cur=all[key][name][day]||'';
+   var next=cur===''?'p':cur==='p'?'a':'';
+   if(next)all[key][name][day]=next;else delete all[key][name][day];
+   attSave(all);renderAttendance();
+  })});
+ var wrap=document.querySelector('#attBody .att-wrap');
+ if(wrap&&isThisMonth){var th=wrap.querySelector('th.today');if(th)wrap.scrollLeft=Math.max(0,th.offsetLeft-220)}
 }
 document.getElementById('spSearch').addEventListener('input',render);
 document.querySelectorAll('.lang-switch button').forEach(function(b){b.addEventListener('click',function(){setTimeout(render,0)})});
