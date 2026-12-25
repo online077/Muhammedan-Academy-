@@ -614,16 +614,16 @@ window.open('https://wa.me/8801711229758?text='+encodeURIComponent(lines.join('\
 /* Exam results data — PDF থেকে তথ্য এলে এখানে বসবে: [{roll:'1',name:'...',total:'...',grade:'...'}] */
 var EXAM_RESULTS=[{"sl": 1, "name": "Md. Sayed Ahmad", "marks": [94, 100, 95, 99, 97], "total": 485, "average": 97.0, "gpa": "5.00", "merit": 1}, {"sl": 2, "name": "Md. Shahin Alam", "marks": [99, 100, 99, 100, 85], "total": 483, "average": 96.6, "gpa": "5.00", "merit": 2}, {"sl": 3, "name": "Md. Habibur Rahman Ishtiaq", "marks": [95, 99, 96, 99, 92], "total": 481, "average": 96.2, "gpa": "5.00", "merit": 3}, {"sl": 4, "name": "Mahmudul Haq Sajid", "marks": [97, 99, 99, 90, 85], "total": 470, "average": 94.0, "gpa": "5.00", "merit": 4}, {"sl": 5, "name": "Abu Sayed", "marks": [95, 100, 88, 82, 85], "total": 450, "average": 90.0, "gpa": "5.00", "merit": 5}, {"sl": 6, "name": "Md. Siam Hossain", "marks": [98, 100, 77, 95, 78], "total": 448, "average": 89.6, "gpa": "5.00", "merit": 6}, {"sl": 7, "name": "Ikramul Hasan Usmani", "marks": [95, 99, 71, 80, 82], "total": 427, "average": 85.4, "gpa": "5.00", "merit": 7}, {"sl": 8, "name": "Md. Muttaqiur Rahman", "marks": [95, 98, 80, 88, 64], "total": 425, "average": 85.0, "gpa": "5.00", "merit": 8}, {"sl": 9, "name": "Naim Mohammad", "marks": [96, 95, 68, 86, 54], "total": 399, "average": 79.8, "gpa": "4.30", "merit": 9}, {"sl": 10, "name": "Md. Noman Ahmad", "marks": [88, 98, 76, 84, 50], "total": 396, "average": 79.2, "gpa": "4.40", "merit": 10}, {"sl": 11, "name": "Md. Tanvir", "marks": [81, 98, 83, 81, 40], "total": 383, "average": 76.6, "gpa": "4.40", "merit": 11}, {"sl": 12, "name": "Md. Abu Talha", "marks": [70, 94, 50, 83, 70], "total": 367, "average": 73.4, "gpa": "4.20", "merit": 12}, {"sl": 13, "name": "Nasid Sattar", "marks": [72, 97, 42, 60, 82], "total": 353, "average": 70.6, "gpa": "3.90", "merit": 13}, {"sl": 14, "name": "Md. Naimur Rahman Imtiaz", "marks": [75, 95, 49, 71, 56], "total": 346, "average": 69.2, "gpa": "3.60", "merit": 14}, {"sl": 15, "name": "Md. Mahim", "marks": [64, 85, 54, 73, 60], "total": 336, "average": 67.2, "gpa": "3.80", "merit": 15}, {"sl": 16, "name": "Md. Sajidur Rahman", "marks": [65, 89, 39, 71, 54], "total": 318, "average": 63.6, "gpa": "3.30", "merit": 16}, {"sl": 17, "name": "Mohammad Bin Hanif", "marks": [54, 71, 56, 63, 73], "total": 317, "average": 63.4, "gpa": "3.50", "merit": 17}, {"sl": 18, "name": "Md. Ubada", "marks": [66, 97, 42, 55, 36], "total": 296, "average": 59.2, "gpa": "2.90", "merit": 18}, {"sl": 19, "name": "Md. Maruf", "marks": [55, 78, 33, 46, 83], "total": 295, "average": 59.0, "gpa": "3.00", "merit": 19}, {"sl": 20, "name": "Saad Ifad", "marks": [38, 77, 38, 33, 48], "total": 234, "average": 46.8, "gpa": "1.80", "merit": 20}, {"sl": 21, "name": "Ahmad Labib", "marks": [37, 94, 19, 4, 76], "total": 230, "average": 46.0, "gpa": "Fail", "merit": null}, {"sl": 22, "name": "Md. Najim Uddin", "marks": [59, 65, 8, 8, 34], "total": 174, "average": 34.8, "gpa": "Fail", "merit": null}, {"sl": 23, "name": "Md. Arafat Hossain", "marks": [33, 35, 33, 19, 50], "total": 170, "average": 34.0, "gpa": "Fail", "merit": null}, {"sl": 24, "name": "Md. Arshad", "marks": [37, 62, 28, 5, 34], "total": 166, "average": 33.2, "gpa": "Fail", "merit": null}, {"sl": 25, "name": "Md. Emdadullah", "marks": [33, 48, 17, 12, 36], "total": 146, "average": 29.2, "gpa": "Fail", "merit": null}, {"sl": 26, "name": "Md. Yasin", "marks": [20, 34, 21, 7, 19], "total": 101, "average": 20.2, "gpa": "Fail", "merit": null}, {"sl": 27, "name": "Md. Deen Islam", "marks": [22, 36, 8, 5, 21], "total": 92, "average": 18.4, "gpa": "Fail", "merit": null}];
 var SUBJ=['Eso Arbi Shikhi','At-Tamrinul Kitabi',"Lisanul Arab Lil-A'jam",'Mizan','English'];
-var MSG={bn:{soon:'ফলাফল শীঘ্রই প্রকাশ করা হবে',notfound:'এই নামের ফলাফল পাওয়া যায়নি',name:'নাম',total:'মোট নম্বর',average:'গড়',gpa:'GPA',merit:'মেধা অবস্থান',all:'সব ছাত্রের ফলাফল (মেধাক্রম অনুযায়ী)',academy:'মোহামেডান অ্যাকাডেমি',sub:'ইংলিশ ভার্সন মাদরাসা · মাদানী নেসাব',card:'অর্ধবার্ষিক পরীক্ষার ফলাফল কার্ড',subject:'বিষয়',marks:'প্রাপ্ত নম্বর',print:'🖨️ কার্ড প্রিন্ট',pdf:'📄 কার্ড ডাউনলোড (ছবি/PDF)',pdfWait:'⏳ কার্ডের ছবি তৈরি হচ্ছে…',pdfFail:'ছবি তৈরি করা যায়নি। ইন্টারনেট চালু করে আবার চেষ্টা করুন, অথবা প্রিন্ট বাটন ব্যবহার করুন।',pdfReady:'✅ কার্ডের ছবি তৈরি — ছবির উপর লম্বা চাপ দিয়ে Save/Download করুন, অথবা নিচের বাটনে চাপ দিন',pdfTap:'⬇️ ছবি ডাউনলোড করুন',pdfOpen:'ছবি খুলুন',pdfShare:'📤 সেভ / শেয়ার করুন',pdfLong:'👆 উপরের ছবিতে লম্বা চাপ দিন → Download image / Save image',addr:'১৫১৩, ইতালি টাওয়ার, পাটেরবাগ রোড, যাত্রাবাড়ী, ঢাকা-১২৩৭'},
-en:{soon:'Results will be published soon',notfound:'No result found for this name',name:'Name',total:'Total Marks',average:'Average',gpa:'GPA',merit:'Merit Position',all:"All Students' Results (Merit Order)",academy:"Mohammedan Academy",sub:"English Version Madrasa · Madani Nisab",card:"Half-Yearly Examination Result Card",subject:"Subject",marks:"Marks Obtained",print:"🖨️ Print Card",pdf:"📄 Download Card (Image/PDF)",pdfWait:"⏳ Creating card image…",pdfFail:"Could not create the image. Check internet and try again, or use Print.",pdfReady:"✅ Card image ready — long-press the image to Save/Download, or tap the button below",pdfTap:"⬇️ Download Image",pdfOpen:"Open Image",pdfShare:"📤 Save / Share",pdfLong:"👆 Long-press the image above → Download image / Save image",addr:"1513, Italy Tower, Paterbag Road, Jatrabari, Dhaka-1237"},
-ar:{soon:'ستُنشر النتائج قريبًا',notfound:'لم يتم العثور على نتيجة لهذا الاسم',name:'الاسم',total:'المجموع',average:'المعدل',gpa:'المعدل التراكمي',merit:'الترتيب',all:'نتائج جميع الطلاب (حسب الترتيب)',academy:'الأكاديمية المحمدية',sub:'مدرسة بالنسخة الإنجليزية · المنهج المدني',card:'بطاقة نتيجة امتحان نصف السنة',subject:'المادة',marks:'الدرجة',print:'🖨️ طباعة البطاقة',pdf:'📄 تحميل البطاقة (صورة/PDF)',pdfWait:'⏳ جارٍ إنشاء صورة البطاقة…',pdfFail:'تعذّر إنشاء الصورة. تحقق من الإنترنت وحاول مجددًا أو استخدم الطباعة.',pdfReady:'✅ صورة البطاقة جاهزة — اضغط مطولًا على الصورة لحفظها، أو اضغط الزر أدناه',pdfTap:'⬇️ تحميل الصورة',pdfOpen:'فتح الصورة',pdfShare:'📤 حفظ / مشاركة',pdfLong:'👆 اضغط مطولًا على الصورة أعلاه ثم اختر تنزيل الصورة',addr:'1513، برج إيطاليا، طريق باترباغ، جاتراباري، دكا-1237'}};
+var MSG={bn:{soon:'ফলাফল শীঘ্রই প্রকাশ করা হবে',notfound:'এই নামের ফলাফল পাওয়া যায়নি',name:'নাম',total:'মোট নম্বর',average:'গড়',gpa:'GPA',merit:'মেধা অবস্থান',all:'সব ছাত্রের ফলাফল (মেধাক্রম অনুযায়ী)',academy:'মোহামেডান অ্যাকাডেমি',sub:'ইংলিশ ভার্সন মাদরাসা · মাদানী নেসাব',card:'অর্ধবার্ষিক পরীক্ষার ফলাফল কার্ড',subject:'বিষয়',marks:'প্রাপ্ত নম্বর',print:'🖨️ কার্ড প্রিন্ট',pdf:'📄 কার্ড ডাউনলোড (ছবি/PDF)',pdfWait:'⏳ কার্ডের ছবি তৈরি হচ্ছে…',pdfFail:'দুঃখিত, ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন অথবা প্রিন্ট বাটন ব্যবহার করুন।',pdfReady:'✅ কার্ডের ছবি তৈরি — ছবির উপর লম্বা চাপ দিয়ে Save/Download করুন, অথবা নিচের বাটনে চাপ দিন',pdfTap:'⬇️ ছবি ডাউনলোড করুন',pdfOpen:'ছবি খুলুন',pdfShare:'📤 সেভ / শেয়ার করুন',pdfLong:'👆 উপরের ছবিতে লম্বা চাপ দিন → Download image / Save image',addr:'১৫১৩, ইতালি টাওয়ার, পাটেরবাগ রোড, যাত্রাবাড়ী, ঢাকা-১২৩৭'},
+en:{soon:'Results will be published soon',notfound:'No result found for this name',name:'Name',total:'Total Marks',average:'Average',gpa:'GPA',merit:'Merit Position',all:"All Students' Results (Merit Order)",academy:"Mohammedan Academy",sub:"English Version Madrasa · Madani Nisab",card:"Half-Yearly Examination Result Card",subject:"Subject",marks:"Marks Obtained",print:"🖨️ Print Card",pdf:"📄 Download Card (Image/PDF)",pdfWait:"⏳ Creating card image…",pdfFail:"Sorry, the image could not be created. Please try again or use Print.",pdfReady:"✅ Card image ready — long-press the image to Save/Download, or tap the button below",pdfTap:"⬇️ Download Image",pdfOpen:"Open Image",pdfShare:"📤 Save / Share",pdfLong:"👆 Long-press the image above → Download image / Save image",addr:"1513, Italy Tower, Paterbag Road, Jatrabari, Dhaka-1237"},
+ar:{soon:'ستُنشر النتائج قريبًا',notfound:'لم يتم العثور على نتيجة لهذا الاسم',name:'الاسم',total:'المجموع',average:'المعدل',gpa:'المعدل التراكمي',merit:'الترتيب',all:'نتائج جميع الطلاب (حسب الترتيب)',academy:'الأكاديمية المحمدية',sub:'مدرسة بالنسخة الإنجليزية · المنهج المدني',card:'بطاقة نتيجة امتحان نصف السنة',subject:'المادة',marks:'الدرجة',print:'🖨️ طباعة البطاقة',pdf:'📄 تحميل البطاقة (صورة/PDF)',pdfWait:'⏳ جارٍ إنشاء صورة البطاقة…',pdfFail:'عذرًا، تعذّر إنشاء الصورة. حاول مجددًا أو استخدم الطباعة.',pdfReady:'✅ صورة البطاقة جاهزة — اضغط مطولًا على الصورة لحفظها، أو اضغط الزر أدناه',pdfTap:'⬇️ تحميل الصورة',pdfOpen:'فتح الصورة',pdfShare:'📤 حفظ / مشاركة',pdfLong:'👆 اضغط مطولًا على الصورة أعلاه ثم اختر تنزيل الصورة',addr:'1513، برج إيطاليا، طريق باترباغ، جاتراباري، دكا-1237'}};
 function gpaCell(r){return r.gpa==='Fail'?'<b style="color:#b91c1c">Fail</b>':'<b>'+r.gpa+'</b>'}
 function showResult(scroll){var l=document.documentElement.lang,t=MSG[l]||MSG.en,out=document.getElementById('resultOut');
 var q=document.getElementById('rollInput').value.trim().toLowerCase();
 if(!q){out.innerHTML='';return}
 var r=EXAM_RESULTS.filter(function(x){return x.name.toLowerCase().indexOf(q)>=0})[0];
 if(!r){out.innerHTML='<p style="text-align:center;color:#b91c1c;font-weight:700">'+t.notfound+'</p>';return}
-var fail=r.gpa==='Fail';window.__resultName=r.name;
+var fail=r.gpa==='Fail';window.__resultName=r.name;window.__result=r;
 var badge=fail?'<span style="background:#b91c1c;color:#fff;padding:8px 18px;border-radius:999px;font-weight:800">Fail</span>'
 :'<span style="background:linear-gradient(135deg,#c6a15b,#e8c97a);color:#0b2a4a;padding:8px 18px;border-radius:999px;font-weight:800;box-shadow:0 4px 14px rgba(198,161,91,.45)">'+(r.merit===1?'👑 ':r.merit===2?'🥈 ':r.merit===3?'🥉 ':'🏅 ')+t.merit+': '+r.merit+'</span>';
 var rows=SUBJ.map(function(sub,i){var m=r.marks[i];
@@ -648,40 +648,86 @@ var card='<div id="reportCard" style="max-width:580px;margin:22px auto;backgroun
 +'</div>'
 +'<div style="text-align:center;color:#8a97a5;font-size:12.5px;padding:0 18px 18px">'+t.addr+'</div></div>'
 +'<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:4px 0 8px"><button onclick="downloadCardImage(this)" style="background:linear-gradient(135deg,#047857,#c6a15b);color:#fff;border:none;padding:14px 32px;border-radius:999px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(4,120,87,.35)">'+t.pdf+'</button><button onclick="printCard()" style="background:#fff;color:#064e3b;border:2px solid #047857;padding:12px 26px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer">'+t.print+'</button></div><div id="pdfStatus" style="text-align:center;margin:10px auto 4px;max-width:580px;font-weight:700"></div>';
-out.innerHTML=card;ensureCardLib();if(scroll){out.scrollIntoView({behavior:'smooth',block:'start'})}}
+out.innerHTML=card;if(scroll){out.scrollIntoView({behavior:'smooth',block:'start'})}}
 function printCard(){var c=document.getElementById('reportCard');if(!c)return;
 var w=window.open('','_blank');var dir=document.documentElement.dir||'ltr';
 w.document.write('<!DOCTYPE html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Mohammedan Academy — Result Card</title></head><body style="font-family:sans-serif;margin:24px">'+c.outerHTML+'<scr'+'ipt>window.onload=function(){window.print()}</scr'+'ipt></body></html>');
 w.document.close();}
-function loadScript(src){return new Promise(function(res,rej){var done=false;var sc=document.createElement('script');sc.src=src;sc.async=true;
-var to=setTimeout(function(){if(!done){done=true;rej(new Error('timeout '+src))}},15000);
-sc.onload=function(){if(!done){done=true;clearTimeout(to);res()}};
-sc.onerror=function(){if(!done){done=true;clearTimeout(to);rej(new Error('load '+src))}};
-document.head.appendChild(sc)})}
-function loadAny(urls,check){if(check())return Promise.resolve();
-var i=0;function next(){if(i>=urls.length)return Promise.reject(new Error('cdn'));
-return loadScript(urls[i++]).then(function(){if(!check())return next()}).catch(next)}
-return next()}
-var __cardLib=null;
-function ensureCardLib(){if(!__cardLib){__cardLib=loadAny(['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'],function(){return !!window.html2canvas}).catch(function(e){__cardLib=null;throw e})}return __cardLib}
+/* Manual canvas renderer — no external library/CDN needed (works offline) */
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawCardCanvas(r,t,l){
+var W=1080,H=1420,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+var ctx=cv.getContext('2d');if(!ctx)throw new Error('canvas not supported');
+try{ctx.direction=(l==='ar')?'rtl':'ltr'}catch(e){}
+var F='Arial, "Noto Sans Bengali", "Noto Naskh Arabic", sans-serif';
+ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#c6a15b';ctx.lineWidth=6;rr(ctx,14,14,W-28,H-28,36);ctx.stroke();
+var g=ctx.createLinearGradient(0,0,W,330);g.addColorStop(0,'#064e3b');g.addColorStop(.55,'#047857');g.addColorStop(1,'#0b2a4a');
+ctx.fillStyle=g;rr(ctx,14,14,W-28,316,36);ctx.fill();ctx.fillRect(14,240,W-28,90);
+ctx.fillStyle='#c6a15b';ctx.fillRect(14,326,W-28,8);
+ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.fillStyle='#ffffff';ctx.font='900 58px '+F;ctx.fillText(t.academy,W/2,92,W-90);
+ctx.fillStyle='#e8c97a';ctx.font='700 34px '+F;ctx.fillText(t.sub,W/2,158,W-90);
+ctx.font='800 32px '+F;var tw=Math.min(W-140,ctx.measureText(t.card).width+70);
+ctx.fillStyle='rgba(255,255,255,.16)';rr(ctx,(W-tw)/2,196,tw,62,31);ctx.fill();
+ctx.strokeStyle='#c6a15b';ctx.lineWidth=2;rr(ctx,(W-tw)/2,196,tw,62,31);ctx.stroke();
+ctx.fillStyle='#ffffff';ctx.fillText(t.card,W/2,228,W-170);
+ctx.fillStyle='#8a97a5';ctx.font='700 26px '+F;ctx.fillText(t.name.toUpperCase(),W/2,392);
+ctx.fillStyle='#0b2a4a';ctx.font='900 54px '+F;ctx.fillText(r.name,W/2,448,W-90);
+var fail=r.gpa==='Fail';
+var badge=fail?'Fail':(t.merit+': '+r.merit);
+ctx.font='800 34px '+F;var bw=ctx.measureText(badge).width+76;
+var bg=fail?'#b91c1c':null;
+if(!fail){bg=ctx.createLinearGradient((W-bw)/2,0,(W+bw)/2,0);bg.addColorStop(0,'#c6a15b');bg.addColorStop(1,'#e8c97a')}
+ctx.fillStyle=bg;rr(ctx,(W-bw)/2,492,bw,64,32);ctx.fill();
+ctx.fillStyle=fail?'#ffffff':'#0b2a4a';ctx.fillText(badge,W/2,525);
+var x0=54,x1=W-54,y=596,rowH=104;
+ctx.fillStyle='#064e3b';rr(ctx,x0,y,x1-x0,58,14);ctx.fill();ctx.fillRect(x0,y+30,x1-x0,28);
+ctx.fillStyle='#ffffff';ctx.font='800 30px '+F;
+ctx.textAlign=(l==='ar')?'right':'left';ctx.fillText(t.subject,(l==='ar')?x1-26:x0+26,y+30);
+ctx.textAlign='center';ctx.fillText(t.marks,x1-150,y+30);
+y+=58;
+SUBJ.forEach(function(sub,i){var m=r.marks[i];
+ctx.fillStyle=i%2?'#f4f8f6':'#ffffff';ctx.fillRect(x0,y,x1-x0,rowH);
+ctx.strokeStyle='#e7edf3';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,y+rowH);ctx.lineTo(x1,y+rowH);ctx.stroke();
+ctx.fillStyle='#112233';ctx.font='600 32px '+F;ctx.textAlign=(l==='ar')?'right':'left';
+ctx.fillText(sub,(l==='ar')?x1-26:x0+26,y+34,x1-x0-320);
+var bx=(l==='ar')?x0+300:x0+26,bw2=x1-x0-326;
+ctx.fillStyle='#e7edf3';rr(ctx,bx,y+62,bw2,12,6);ctx.fill();
+ctx.fillStyle='#047857';if(m>0){rr(ctx,bx,y+62,Math.max(12,bw2*m/100),12,6);ctx.fill()}
+ctx.textAlign='center';ctx.font='900 40px '+F;ctx.fillStyle=m<33?'#b91c1c':'#065f46';
+ctx.fillText(String(m),x1-150,y+40);
+ctx.font='600 22px '+F;ctx.fillStyle='#8a97a5';ctx.fillText('/ 100',x1-150,y+74);
+y+=rowH;});
+y+=26;var gap=18,boxW=(x1-x0-gap*2)/3;
+var boxes=[[t.total,String(r.total),' / 500','#047857','#064e3b'],[t.average,r.average.toFixed(2),'','#a07c2c','#7c5c14'],[t.gpa,r.gpa,'',fail?'#b91c1c':'#0b2a4a',fail?'#b91c1c':'#0b2a4a']];
+boxes.forEach(function(b,i){var bx=x0+i*(boxW+gap);
+ctx.fillStyle='#fbfcfd';rr(ctx,bx,y,boxW,132,22);ctx.fill();
+ctx.strokeStyle=b[3];ctx.lineWidth=3;rr(ctx,bx,y,boxW,132,22);ctx.stroke();
+ctx.textAlign='center';ctx.fillStyle=b[3];ctx.font='800 25px '+F;ctx.fillText(b[0],bx+boxW/2,y+34,boxW-16);
+ctx.fillStyle=b[4];ctx.font='900 48px '+F;ctx.fillText(b[1]+b[2],bx+boxW/2,y+88,boxW-16);});
+ctx.fillStyle='#8a97a5';ctx.font='600 25px '+F;ctx.textAlign='center';
+ctx.fillText(t.addr,W/2,H-52,W-90);
+return cv;}
 function shareCardImage(){if(!window.__cardBlob)return;var f=new File([window.__cardBlob],window.__cardFileName||'Mohammedan-Academy-Result.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Mohammedan Academy Result Card'}).catch(function(){})}}
-function downloadCardImage(btn){var c=document.getElementById('reportCard');if(!c)return;
+function downloadCardImage(btn){
 var l=document.documentElement.lang,t=MSG[l]||MSG.en,orig=btn.innerHTML;
 var st=document.getElementById('pdfStatus');
 btn.disabled=true;btn.innerHTML=t.pdfWait;if(st)st.innerHTML='<span style="color:#065f46">'+t.pdfWait+'</span>';
-ensureCardLib().then(function(){
-return window.html2canvas(c,{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false,imageTimeout:15000});
-}).then(function(canvas){
-return new Promise(function(resolve){if(canvas.toBlob){canvas.toBlob(function(b){resolve({blob:b,dataUrl:b?null:canvas.toDataURL('image/png')})},'image/png')}else{resolve({blob:null,dataUrl:canvas.toDataURL('image/png')})}});
-}).then(function(res){
-var name=(window.__resultName||'Student').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+setTimeout(function(){try{
+var r=window.__result;if(!r)throw new Error('no result selected');
+var canvas=drawCardCanvas(r,t,l);
+var name=(r.name||'Student').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
 var fname='Mohammedan-Academy-Result-'+name+'.png';
-window.__cardFileName=fname;window.__cardBlob=res.blob||null;
+window.__cardFileName=fname;
+var finish=function(blob){
+var url=blob?URL.createObjectURL(blob):canvas.toDataURL('image/png');
+window.__cardBlob=blob||null;
 if(window.__cardUrl&&window.__cardUrl.indexOf('blob:')===0)URL.revokeObjectURL(window.__cardUrl);
-var url=res.blob?URL.createObjectURL(res.blob):res.dataUrl;window.__cardUrl=url;
+window.__cardUrl=url;
 btn.disabled=false;btn.innerHTML=orig;
-var canShare=false;try{canShare=!!(res.blob&&navigator.canShare&&navigator.canShare({files:[new File([res.blob],fname,{type:'image/png'})]}))}catch(e){}
+var canShare=false;try{canShare=!!(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],fname,{type:'image/png'})]}))}catch(e){}
 if(st){st.innerHTML='<div style="color:#065f46;margin-bottom:10px">'+t.pdfReady+'</div>'
 +'<img src="'+url+'" alt="Result Card" style="display:block;width:100%;max-width:580px;margin:0 auto;border:2px solid #c6a15b;border-radius:16px;box-shadow:0 12px 32px rgba(6,40,30,.25)">'
 +'<div style="color:#b91c1c;margin:12px 0;font-size:16px">'+t.pdfLong+'</div>'
@@ -689,9 +735,14 @@ if(st){st.innerHTML='<div style="color:#065f46;margin-bottom:10px">'+t.pdfReady+
 +(canShare?'<div style="margin-top:10px"><button onclick="shareCardImage()" style="background:#047857;color:#fff;border:none;padding:12px 24px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer">'+t.pdfShare+'</button></div>':'')
 +'<div style="margin-top:10px"><a href="'+url+'" target="_blank" rel="noopener" style="color:#064e3b;text-decoration:underline;font-weight:800">'+t.pdfOpen+'</a></div>';
 st.scrollIntoView({behavior:'smooth',block:'start'});}
-}).catch(function(err){btn.disabled=false;btn.innerHTML=orig;
-if(st)st.innerHTML='<span style="color:#b91c1c">'+t.pdfFail+'</span>';
-if(window.console)console.error('Card image error',err);});}
+/* try automatic download too */
+try{var a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+};
+if(canvas.toBlob){canvas.toBlob(function(b){finish(b)},'image/png')}else{finish(null)}
+}catch(err){btn.disabled=false;btn.innerHTML=orig;
+if(st)st.innerHTML='<div style="background:#fef2f2;border:2px solid #b91c1c;color:#b91c1c;border-radius:12px;padding:14px;font-size:16px">⚠️ '+t.pdfFail+'<br><small>'+(err&&err.message?err.message:err)+'</small></div>';
+if(window.console)console.error('Card image error',err);}
+},60);}
 function renderList(){var l=document.documentElement.lang,t=MSG[l]||MSG.en,el=document.getElementById('resultList');
 var td='style="padding:9px 10px;border-bottom:1px solid #eef2f6;white-space:nowrap"';
 el.innerHTML='<h3 style="color:var(--navy);margin:22px 0 12px">'+t.all+'</h3><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:start;font-size:15px"><thead><tr style="background:var(--navy);color:#fff"><th '+td+'>'+t.merit+'</th><th '+td+'>'+t.name+'</th>'+SUBJ.map(function(sub){return '<th '+td+'>'+sub+'</th>'}).join('')+'<th '+td+'>'+t.total+'</th><th '+td+'>'+t.average+'</th><th '+td+'>'+t.gpa+'</th></tr></thead><tbody>'+
